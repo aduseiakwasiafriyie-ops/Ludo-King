@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ludo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎲 Ludo</h1>
+  <div id="turn">—</div>
+  <button id="mute" title="Sound">🔊</button>
+  <button id="menuBtn">☰ New game</button>
+</header>
+<main>
+  <div id="board"><svg id="svg" viewBox="0 0 15 15"></svg></div>
+  <div class="side">
+    <button id="dice" aria-label="Roll dice">⚀</button>
+    <div class="hint" id="hint">Tap the die to roll</div>
+    <div id="log"></div>
+  </div>
+</main>
+
+<dialog id="menu">
+  <h2>Game settings</h2>
+  <div class="presets">
+    <button data-p="2l">2 players</button><button data-p="4l">4 players</button>
+    <button data-p="1b">vs 1 bot</button><button data-p="3b">vs 3 bots</button>
+  </div>
+  <div id="rows"></div>
+  <label class="chk"><input type="checkbox" id="block"> Block rule (2 same-colour tokens can't be passed)</label>
+  <p id="err"></p>
+  <div class="actions"><button id="cancel">Cancel</button><button id="start" class="primary">Start</button></div>
+</dialog>
+
+<div id="win" hidden><div class="card"><div id="winTxt"></div><button id="again" class="primary">Play again</button></div></div>
+
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
